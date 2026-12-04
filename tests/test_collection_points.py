@@ -64,6 +64,7 @@ def test_filters_and_pagination(points_client):
     assert client.get("/api/v1/collection-points?material_code=unknown").json() == {"items": [], "total": 0}
 
 
+<<<<<<< HEAD
 def test_point_type_composes_with_material_filter(points_client):
     client, db, _, near, farther, _, _ = points_client
     near.point_type = "recycling_bin"
@@ -79,6 +80,8 @@ def test_point_type_composes_with_material_filter(points_client):
     assert client.get("/api/v1/collection-points?point_type=other").status_code == 422
 
 
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 def test_detail_and_inactive(points_client):
     client, _, _, near, _, _, inactive = points_client
     assert client.get(f"/api/v1/collection-points/{near.id}").status_code == 200

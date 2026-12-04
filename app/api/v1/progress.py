@@ -9,7 +9,11 @@ from sqlalchemy import func, select
 from app.api.v1.auth import Database, current_session
 from app.core.security import utcnow
 from app.models.collection_point import CollectionPoint, CollectionPointMaterial
+<<<<<<< HEAD
 from app.models.photo import PHOTO_RECOGNITION_REGION, Photo
+=======
+from app.models.photo import Photo
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 from app.models.progress import Achievement, SortingEvent
 from app.models.sorting import SortingGuidance
 from app.models.user import AuthSession, User
@@ -51,10 +55,13 @@ def confirm_sorting(body: SortingConfirmation, response: Response, db: Database,
                                                        SortingGuidance.region_code == body.region_code))
     if guidance is None:
         raise HTTPException(status_code=422, detail="Unknown material/region")
+<<<<<<< HEAD
     if not photo.recognition_checked or photo.recognized_material is None:
         raise HTTPException(status_code=422, detail="Photo recognition is required")
     if body.material_code != photo.recognized_material or body.region_code != PHOTO_RECOGNITION_REGION:
         raise HTTPException(status_code=422, detail="Material does not match photo recognition")
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     point = None
     if body.collection_point_id is not None:
         point = db.scalar(select(CollectionPoint).where(CollectionPoint.id == str(body.collection_point_id),

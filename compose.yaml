@@ -20,6 +20,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
+<<<<<<< HEAD
     command: ["sh", "-c", "alembic upgrade head && python -m app.cli.import_guidance catalog/waste-guidance.json --update-reviewed && python -m app.cli.import_collection_points catalog/collection-points-moscow.json --skip-existing && python -m app.cli.import_collection_points catalog/recycling-bins-moscow.json --skip-existing"]
   api:
     build: .
@@ -29,6 +30,12 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3-vl:4b-instruct}
     extra_hosts:
       - "host.docker.internal:host-gateway"
+=======
+    command: ["sh", "-c", "alembic upgrade head && python -m app.cli.import_guidance catalog/waste-guidance.json --skip-existing"]
+  api:
+    build: .
+    environment: *app_environment
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

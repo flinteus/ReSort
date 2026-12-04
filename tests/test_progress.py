@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import json
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 from datetime import date
 from uuid import uuid4
 
@@ -12,9 +15,14 @@ from app.models.collection_point import CollectionPoint, CollectionPointMaterial
 from app.models.photo import Photo
 from app.models.progress import SortingEvent, UserAchievement
 from app.models.user import User
+<<<<<<< HEAD
 from app.services.recognition import ImageClassification, recognize_image, verified_material
 from test_auth import auth_client, headers, register_and_login  # noqa: F401
 from test_photos import photo_client, picture, upload  # noqa: F401
+=======
+from test_auth import auth_client, headers, register_and_login  # noqa: F401
+from test_photos import photo_client, upload  # noqa: F401
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 
 
 @pytest.fixture
@@ -27,6 +35,7 @@ def confirm(client, photo_id, material="pet", key=None, **extra):
                        json={"photo_id": photo_id, "material_code": material, "confirmed": True, **extra})
 
 
+<<<<<<< HEAD
 def recognized_photo(client, db, material="pet"):
     photo_id = upload(client).json()["id"]
     photo = db.get(Photo, photo_id)
@@ -222,11 +231,19 @@ def test_food_recheck_resolves_conflicting_subject_without_accepting_portraits(
 
 def test_first_confirmation_and_replay(progress_client):
     client, db = progress_client
+=======
+def test_first_confirmation_and_replay(progress_client):
+    client, _ = progress_client
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     initial = client.get("/api/v1/users/me/tree").json()
     assert initial["stage"] == "seed" and initial["sorting_count"] == 0
     assert client.get("/api/v1/users/me/achievements").json() == []
     assert len(client.get("/api/v1/achievements").json()) == 4
+<<<<<<< HEAD
     photo = recognized_photo(client, db)
+=======
+    photo = upload(client).json()["id"]
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     key = str(uuid4())
     response = confirm(client, photo, key=key)
     assert response.status_code == 201
@@ -244,6 +261,7 @@ def test_first_confirmation_and_replay(progress_client):
 
 
 def test_milestones_and_tree_stages(progress_client):
+<<<<<<< HEAD
     client, db = progress_client
     expected = {1: "sprout", 2: "sprout", 3: "sapling", 5: "sapling", 6: "young_tree", 10: "young_tree", 11: "mature_tree"}
     awards = []
@@ -251,6 +269,14 @@ def test_milestones_and_tree_stages(progress_client):
         material = ["pet", "paper", "glass_container"][(count - 1) % 3]
         photo = recognized_photo(client, db, material)
         response = confirm(client, photo, material=material)
+=======
+    client, _ = progress_client
+    expected = {1: "sprout", 2: "sprout", 3: "sapling", 5: "sapling", 6: "young_tree", 10: "young_tree", 11: "mature_tree"}
+    awards = []
+    for count in range(1, 12):
+        photo = upload(client).json()["id"]
+        response = confirm(client, photo, material=["pet", "paper", "glass_container"][(count - 1) % 3])
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
         assert response.status_code == 201
         result = response.json()
         assert result["tree"]["sorting_count"] == count
@@ -267,8 +293,13 @@ def test_milestones_and_tree_stages(progress_client):
 
 
 def test_photo_deletion_preserves_progress_and_idempotency(progress_client):
+<<<<<<< HEAD
     client, db = progress_client
     photo = recognized_photo(client, db)
+=======
+    client, _ = progress_client
+    photo = upload(client).json()["id"]
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     key = str(uuid4())
     event_id = confirm(client, photo, key=key).json()["event"]["id"]
     assert client.delete(f"/api/v1/photos/{photo}").status_code == 204
@@ -278,8 +309,13 @@ def test_photo_deletion_preserves_progress_and_idempotency(progress_client):
 
 
 def test_private_history_and_photo_ownership(progress_client):
+<<<<<<< HEAD
     client, db = progress_client
     photo = recognized_photo(client, db)
+=======
+    client, _ = progress_client
+    photo = upload(client).json()["id"]
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     event_id = confirm(client, photo).json()["event"]["id"]
     _, _, other_tokens = register_and_login(client)
     client.headers.update(headers(other_tokens))
@@ -317,6 +353,7 @@ def test_point_must_accept_material(progress_client):
                             source_url="https://example.com", reviewed_at=date(2026, 1, 1), reviewed_by="Test")
     point.materials = [CollectionPointMaterial(material_code="pet", region_code="general", notes="Test restriction")]
     db.add(point); db.commit()
+<<<<<<< HEAD
     paper = recognized_photo(client, db, "paper")
     assert confirm(client, paper, material="paper", collection_point_id=point.id).status_code == 422
     photo = recognized_photo(client, db)
@@ -324,13 +361,25 @@ def test_point_must_accept_material(progress_client):
     assert result.status_code == 201
     assert result.json()["event"]["collection_point_name"] == "Test point"
     second_photo = recognized_photo(client, db)
+=======
+    photo = upload(client).json()["id"]
+    assert confirm(client, photo, material="paper", collection_point_id=point.id).status_code == 422
+    result = confirm(client, photo, collection_point_id=point.id)
+    assert result.status_code == 201
+    assert result.json()["event"]["collection_point_name"] == "Test point"
+    second_photo = upload(client).json()["id"]
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     point.is_active = False; db.commit()
     assert confirm(client, second_photo, collection_point_id=point.id).status_code == 404
 
 
 def test_transaction_failure_rolls_back_event_and_awards(progress_client, monkeypatch):
     client, db = progress_client
+<<<<<<< HEAD
     photo = recognized_photo(client, db)
+=======
+    photo = upload(client).json()["id"]
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     user_id = db.get(Photo, photo).user_id
     def fail():
         raise RuntimeError("Simulated commit failure")
@@ -353,8 +402,12 @@ def test_concurrent_confirmation_awards_once():
             user_id = user["id"]
         photo_id = str(uuid4())
         with Session(engine) as db:
+<<<<<<< HEAD
             db.add(Photo(id=photo_id, user_id=user_id, width=1, height=1, size_bytes=1, created_at=utcnow(),
                          recognized_material="pet", recognized_item="Бутылка", recognition_checked=True))
+=======
+            db.add(Photo(id=photo_id, user_id=user_id, width=1, height=1, size_bytes=1, created_at=utcnow()))
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
             db.commit()
         barrier = Barrier(2)
         key = str(uuid4())

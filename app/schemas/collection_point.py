@@ -1,14 +1,20 @@
 from datetime import date
+<<<<<<< HEAD
 from typing import Literal
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
 
+<<<<<<< HEAD
 PointType = Literal["collection_point", "recycling_bin"]
 
 
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 class AcceptedMaterial(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
@@ -22,7 +28,10 @@ class CollectionPointImport(BaseModel):
 
     source_code: str = Field(min_length=1, max_length=50, pattern=r"^[a-z][a-z0-9_]*$")
     external_id: str = Field(min_length=1, max_length=200)
+<<<<<<< HEAD
     point_type: PointType = "collection_point"
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     name: str = Field(min_length=1, max_length=200)
     city: str = Field(min_length=1, max_length=100)
     address: str = Field(min_length=1, max_length=500)
@@ -71,7 +80,10 @@ class AcceptedMaterialResponse(AcceptedMaterial):
 
 class CollectionPointResponse(BaseModel):
     id: UUID
+<<<<<<< HEAD
     point_type: PointType
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     name: str
     city: str
     address: str

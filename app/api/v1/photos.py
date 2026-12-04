@@ -11,7 +11,10 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.api.v1.auth import Database, current_session
 from app.core.config import settings
 from app.models.photo import Photo
+<<<<<<< HEAD
 from app.models.progress import SortingEvent
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 from app.models.user import AuthSession
 from app.schemas.photo import PhotoResponse
 from app.services.photos import save_photo
@@ -54,6 +57,7 @@ async def upload_photo(request: Request, db: Database, session: Authenticated):
         raise
 
 
+<<<<<<< HEAD
 @router.get("/pending", response_model=PhotoResponse | None)
 def pending_photo(db: Database, session: Authenticated):
     photo = db.scalar(select(Photo).where(Photo.user_id == session.user_id)
@@ -63,6 +67,8 @@ def pending_photo(db: Database, session: Authenticated):
     return photo
 
 
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 @router.get("/{photo_id}", response_model=PhotoResponse)
 def photo_metadata(photo_id: UUID, db: Database, session: Authenticated):
     return owned_photo(photo_id, session.user_id, db)

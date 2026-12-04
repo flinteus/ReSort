@@ -8,7 +8,11 @@ from sqlalchemy import func, select
 from app.api.v1.auth import Database
 from app.models.collection_point import CollectionPoint, CollectionPointMaterial
 from app.models.sorting import SortingGuidance
+<<<<<<< HEAD
 from app.schemas.collection_point import AcceptedMaterialResponse, CollectionPointList, CollectionPointResponse, PointType
+=======
+from app.schemas.collection_point import AcceptedMaterialResponse, CollectionPointList, CollectionPointResponse
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 
 router = APIRouter(prefix="/collection-points", tags=["collection-points"])
 EARTH_RADIUS_M = 6371008.8
@@ -17,7 +21,11 @@ CodeQuery = Annotated[str | None, Query(min_length=1, max_length=50, pattern=r"^
 
 def serialize_point(point: CollectionPoint, distance: float | None = None):
     return CollectionPointResponse(
+<<<<<<< HEAD
         id=point.id, point_type=point.point_type, name=point.name, city=point.city, address=point.address,
+=======
+        id=point.id, name=point.name, city=point.city, address=point.address,
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
         latitude=point.latitude, longitude=point.longitude,
         opening_hours=point.opening_hours, timezone=point.timezone, website=point.website,
         notes=point.notes, source_url=point.source_url, reviewed_at=point.reviewed_at,
@@ -38,7 +46,10 @@ def collection_points(
     material_code: CodeQuery = None,
     category_code: CodeQuery = None,
     region_code: CodeQuery = None,
+<<<<<<< HEAD
     point_type: PointType | None = None,
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     city: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0, le=10000)] = 0,
@@ -46,8 +57,11 @@ def collection_points(
     if (lat is None) != (lon is None):
         raise HTTPException(status_code=422, detail="lat and lon must be supplied together")
     filters = [CollectionPoint.is_active.is_(True)]
+<<<<<<< HEAD
     if point_type is not None:
         filters.append(CollectionPoint.point_type == point_type)
+=======
+>>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     if city is not None:
         filters.append(func.lower(CollectionPoint.city) == city.strip().lower())
     if any(value is not None for value in (material_code, category_code, region_code)):
