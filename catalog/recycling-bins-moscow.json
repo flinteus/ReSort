@@ -1,0 +1,315 @@
+[
+  {
+    "source_code": "moscow_waste_registry",
+    "external_id": "23672",
+    "point_type": "recycling_bin",
+    "name": "Синий контейнер «Вторсырьё»",
+    "city": "Москва",
+    "address": "Тополевая аллея, 2",
+    "latitude": 55.6906819,
+    "longitude": 37.7915704,
+    "timezone": "Europe/Moscow",
+    "opening_hours": "Часы доступа в источнике не указаны.",
+    "notes": "Метка из городского реестра площадок. На месте ищите синюю маркировку «Вторсырьё».",
+    "website": "https://eco-pro.ru/regional-operator/environmental-education/",
+    "reviewed_at": "2026-12-04",
+    "reviewed_by": "Codex — сверка адреса и категорий по опубликованным источникам",
+    "source_url": "https://www.mos.ru/upload/documents/files/5871/Prilojenie4PerechenmestnakopleniyaTKO.pdf#page=285",
+    "accepted_materials": [
+      {
+        "material_code": "paper",
+        "notes": "Чистая сухая бумага."
+      },
+      {
+        "material_code": "cardboard",
+        "notes": "Чистый сухой картон без ламинации."
+      },
+      {
+        "material_code": "glass_container",
+        "notes": "Стеклянные бутылки и банки."
+      },
+      {
+        "material_code": "pet",
+        "notes": "Пластиковые бутылки без остатков пищи и напитков."
+      },
+      {
+        "material_code": "hdpe",
+        "notes": "Пустые флаконы от моющих средств."
+      },
+      {
+        "material_code": "aluminum_can",
+        "notes": "Пустые алюминиевые банки."
+      },
+      {
+        "material_code": "steel_can",
+        "notes": "Пустые жестяные банки."
+      }
+    ]
+  },
+  {
+    "source_code": "moscow_waste_registry",
+    "external_id": "23738",
+    "point_type": "recycling_bin",
+    "name": "Синий контейнер «Вторсырьё»",
+    "city": "Москва",
+    "address": "Комсомольский проспект, 25, к. 1",
+    "latitude": 55.7264872,
+    "longitude": 37.5821543,
+    "timezone": "Europe/Moscow",
+    "opening_hours": "Часы доступа в источнике не указаны.",
+    "notes": "Метка из городского реестра площадок. На месте ищите синюю маркировку «Вторсырьё».",
+    "website": "https://eco-pro.ru/regional-operator/environmental-education/",
+    "reviewed_at": "2026-12-04",
+    "reviewed_by": "Codex — сверка адреса и категорий по опубликованным источникам",
+    "source_url": "https://www.mos.ru/upload/documents/files/5871/Prilojenie4PerechenmestnakopleniyaTKO.pdf#page=285",
+    "accepted_materials": [
+      {
+        "material_code": "paper",
+        "notes": "Чистая сухая бумага."
+      },
+      {
+        "material_code": "cardboard",
+        "notes": "Чистый сухой картон без ламинации."
+      },
+      {
+        "material_code": "glass_container",
+        "notes": "Стеклянные бутылки и банки."
+      },
+      {
+        "material_code": "pet",
+        "notes": "Пластиковые бутылки без остатков пищи и напитков."
+      },
+      {
+        "material_code": "hdpe",
+        "notes": "Пустые флаконы от моющих средств."
+      },
+      {
+        "material_code": "aluminum_can",
+        "notes": "Пустые алюминиевые банки."
+      },
+      {
+        "material_code": "steel_can",
+        "notes": "Пустые жестяные банки."
+      }
+    ]
+  },
+  {
+    "source_code": "moscow_waste_registry",
+    "external_id": "23743",
+    "point_type": "recycling_bin",
+    "name": "Синий контейнер «Вторсырьё»",
+    "city": "Москва",
+    "address": "ул. Зои и Александра Космодемьянских, 31, к. 1",
+    "latitude": 55.8242139,
+    "longitude": 37.5225396,
+    "timezone": "Europe/Moscow",
+    "opening_hours": "Часы доступа в источнике не указаны.",
+    "notes": "Метка из городского реестра площадок. На месте ищите синюю маркировку «Вторсырьё».",
+    "website": "https://eco-pro.ru/regional-operator/environmental-education/",
+    "reviewed_at": "2026-12-04",
+    "reviewed_by": "Codex — сверка адреса и категорий по опубликованным источникам",
+    "source_url": "https://www.mos.ru/upload/documents/files/5871/Prilojenie4PerechenmestnakopleniyaTKO.pdf#page=285",
+    "accepted_materials": [
+      {
+        "material_code": "paper",
+        "notes": "Чистая сухая бумага."
+      },
+      {
+        "material_code": "cardboard",
+        "notes": "Чистый сухой картон без ламинации."
+      },
+      {
+        "material_code": "glass_container",
+        "notes": "Стеклянные бутылки и банки."
+      },
+      {
+        "material_code": "pet",
+        "notes": "Пластиковые бутылки без остатков пищи и напитков."
+      },
+      {
+        "material_code": "hdpe",
+        "notes": "Пустые флаконы от моющих средств."
+      },
+      {
+        "material_code": "aluminum_can",
+        "notes": "Пустые алюминиевые банки."
+      },
+      {
+        "material_code": "steel_can",
+        "notes": "Пустые жестяные банки."
+      }
+    ]
+  },
+  {
+    "source_code": "moscow_waste_registry",
+    "external_id": "24101",
+    "point_type": "recycling_bin",
+    "name": "Синий контейнер «Вторсырьё»",
+    "city": "Москва",
+    "address": "Мосфильмовская ул., 41, к. 2",
+    "latitude": 55.7104769,
+    "longitude": 37.5099028,
+    "timezone": "Europe/Moscow",
+    "opening_hours": "Часы доступа в источнике не указаны.",
+    "notes": "Метка из городского реестра площадок. На месте ищите синюю маркировку «Вторсырьё».",
+    "website": "https://eco-pro.ru/regional-operator/environmental-education/",
+    "reviewed_at": "2026-12-04",
+    "reviewed_by": "Codex — сверка адреса и категорий по опубликованным источникам",
+    "source_url": "https://www.mos.ru/upload/documents/files/5871/Prilojenie4PerechenmestnakopleniyaTKO.pdf#page=290",
+    "accepted_materials": [
+      {
+        "material_code": "paper",
+        "notes": "Чистая сухая бумага."
+      },
+      {
+        "material_code": "cardboard",
+        "notes": "Чистый сухой картон без ламинации."
+      },
+      {
+        "material_code": "glass_container",
+        "notes": "Стеклянные бутылки и банки."
+      },
+      {
+        "material_code": "pet",
+        "notes": "Пластиковые бутылки без остатков пищи и напитков."
+      },
+      {
+        "material_code": "hdpe",
+        "notes": "Пустые флаконы от моющих средств."
+      },
+      {
+        "material_code": "aluminum_can",
+        "notes": "Пустые алюминиевые банки."
+      },
+      {
+        "material_code": "steel_can",
+        "notes": "Пустые жестяные банки."
+      }
+    ]
+  },
+  {
+    "source_code": "moscow_waste_registry",
+    "external_id": "24145",
+    "point_type": "recycling_bin",
+    "name": "Синий контейнер «Вторсырьё»",
+    "city": "Москва",
+    "address": "ул. Алабяна, 13, к. 1",
+    "latitude": 55.7999069,
+    "longitude": 37.5058436,
+    "timezone": "Europe/Moscow",
+    "opening_hours": "Часы доступа в источнике не указаны.",
+    "notes": "Метка из городского реестра площадок. На месте ищите синюю маркировку «Вторсырьё».",
+    "website": "https://eco-pro.ru/regional-operator/environmental-education/",
+    "reviewed_at": "2026-12-04",
+    "reviewed_by": "Codex — сверка адреса и категорий по опубликованным источникам",
+    "source_url": "https://www.mos.ru/upload/documents/files/5871/Prilojenie4PerechenmestnakopleniyaTKO.pdf#page=290",
+    "accepted_materials": [
+      {
+        "material_code": "paper",
+        "notes": "Чистая сухая бумага."
+      },
+      {
+        "material_code": "cardboard",
+        "notes": "Чистый сухой картон без ламинации."
+      },
+      {
+        "material_code": "glass_container",
+        "notes": "Стеклянные бутылки и банки."
+      },
+      {
+        "material_code": "pet",
+        "notes": "Пластиковые бутылки без остатков пищи и напитков."
+      },
+      {
+        "material_code": "hdpe",
+        "notes": "Пустые флаконы от моющих средств."
+      },
+      {
+        "material_code": "aluminum_can",
+        "notes": "Пустые алюминиевые банки."
+      },
+      {
+        "material_code": "steel_can",
+        "notes": "Пустые жестяные банки."
+      }
+    ]
+  },
+  {
+    "source_code": "ecotechprom_bells",
+    "external_id": "festivalny",
+    "point_type": "recycling_bin",
+    "name": "Колоколы · Парк «Фестивальный»",
+    "city": "Москва",
+    "address": "ул. Сущёвский Вал, 56, стр. 1",
+    "latitude": 55.79198,
+    "longitude": 37.62149,
+    "timezone": "Europe/Moscow",
+    "opening_hours": "Часы доступа в источнике не указаны.",
+    "notes": "Метка указывает на адресный ориентир из списка оператора.",
+    "website": null,
+    "reviewed_at": "2026-12-04",
+    "reviewed_by": "Codex — сверка адреса и категорий по опубликованным источникам",
+    "source_url": "https://eco-pro.ru/about/services/bells/",
+    "accepted_materials": [
+      {
+        "material_code": "glass_container",
+        "notes": "Зелёный колокол. Стеклянные бутылки и банки."
+      },
+      {
+        "material_code": "pet",
+        "notes": "Жёлтый колокол. Чистая пластиковая тара."
+      },
+      {
+        "material_code": "hdpe",
+        "notes": "Жёлтый колокол. Чистая пластиковая тара."
+      },
+      {
+        "material_code": "ldpe",
+        "notes": "Жёлтый колокол. Проверьте перечень у оператора."
+      },
+      {
+        "material_code": "pp",
+        "notes": "Жёлтый колокол. Чистая пластиковая тара."
+      }
+    ]
+  },
+  {
+    "source_code": "ecotechprom_bells",
+    "external_id": "likhoborka",
+    "point_type": "recycling_bin",
+    "name": "Колоколы · Долина Лихоборки",
+    "city": "Москва",
+    "address": "ул. Хачатуряна, 12, к. 1",
+    "latitude": 55.857442,
+    "longitude": 37.59621,
+    "timezone": "Europe/Moscow",
+    "opening_hours": "Часы доступа в источнике не указаны.",
+    "notes": "Метка указывает на адресный ориентир из списка оператора.",
+    "website": null,
+    "reviewed_at": "2026-12-04",
+    "reviewed_by": "Codex — сверка адреса и категорий по опубликованным источникам",
+    "source_url": "https://eco-pro.ru/about/services/bells/",
+    "accepted_materials": [
+      {
+        "material_code": "glass_container",
+        "notes": "Зелёный колокол. Стеклянные бутылки и банки."
+      },
+      {
+        "material_code": "pet",
+        "notes": "Жёлтый колокол. Чистая пластиковая тара."
+      },
+      {
+        "material_code": "hdpe",
+        "notes": "Жёлтый колокол. Чистая пластиковая тара."
+      },
+      {
+        "material_code": "ldpe",
+        "notes": "Жёлтый колокол. Проверьте перечень у оператора."
+      },
+      {
+        "material_code": "pp",
+        "notes": "Жёлтый колокол. Чистая пластиковая тара."
+      }
+    ]
+  }
+]

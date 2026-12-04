@@ -1,0 +1,26 @@
+[
+  {
+    "source_code": "rso_nikolo_khovanskoe",
+    "external_id": "servantesa-6",
+    "name": "РСО Николо-Хованское — Испанские кварталы",
+    "city": "Москва",
+    "address": "ул. Сервантеса, 6, рядом с паркингом",
+    "latitude": 55.59546,
+    "longitude": 37.46061,
+    "opening_hours": "Только в дни акций. Дату и время смотрите в анонсах организаторов.",
+    "timezone": "Europe/Moscow",
+    "website": "https://t.me/rso_nikolo_khovanskoe",
+    "notes": "Метка на карте указывает на адрес паркинга рядом с пунктом.",
+    "is_active": true,
+    "source_url": "https://sobirator.ru/ecocenters/",
+    "reviewed_at": "2026-12-04",
+    "reviewed_by": "Codex — сверка по каталогу Собиратор, анонсам РСО Николо-Хованское и карте адреса",
+    "accepted_materials": [
+      {
+        "material_code": "food_scraps",
+        "region_code": "general",
+        "notes": "Органика для компостера по списку организаторов. Перед поездкой уточните состав по анонсу ближайшей акции."
+      }
+    ]
+  }
+]

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ef">
+  <title>ReSort — сортировка отходов</title>
+  <link rel="stylesheet" href="/frontend/vendor/leaflet/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=">
+  <link rel="stylesheet" href="/frontend/styles.css">
+  <script src="/frontend/vendor/leaflet/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" defer></script>
+  <script src="/frontend/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell bar">
+      <a class="brand" href="/"> <span class="mark" aria-hidden="true">♻</span> ReSort</a>
+      <nav aria-label="Разделы"><a href="#sort">Сортировка</a><a href="#points">Куда сдать</a><a href="#progress">Дерево и достижения</a></nav>
+      <button class="outline" id="account">Войти</button>
+    </div>
+  </header>
+  <main class="shell">
+    <div id="sorting-view">
+      <section class="intro">
+        <h1>Сортировать<br> <em>проще, чем кажется.</em></h1>
+        <p>Узнайте, как подготовить отходы к переработке, где их принимают и как растёт ваше виртуальное дерево.</p>
+        <a class="button" href="#sort">Начать сортировку</a>
+      </section>
+
+      <section id="sort" class="section">
+        <h2>Подготовьте отходы к сдаче</h2>
+        <details class="card preparation-guide">
+          <summary>Как подготовить отходы в Москве</summary>
+          <dl>
+            <div><dt>Пластиковая тара, стекло и банки</dt><dd>Опустошите, уберите остатки еды, ополосните и высушите. Чистую тару сдавайте по маркировке синего бака или специального контейнера.</dd></div>
+            <div><dt>Бумага и картон</dt><dd>В синий бак идут сухие и чистые части. Отделите картон с жирными пятнами или остатками еды и выбросьте его в серый бак.</dd></div>
+            <div><dt>Еда и очистки</dt><dd>Отделите упаковку. Без отдельного сбора твёрдые остатки идут в серый бак «Смешанные отходы». Жидкую часть держите отдельно и уточните, куда её сдать.</dd></div>
+          </dl>
+          <a href="https://eco-pro.ru/about/services/rno/">Правила Экотехпрома</a>
+        </details>
+        <div class="columns">
+          <article class="card">
+            <h3>Фото предмета</h3>
+            <label class="upload" for="photo"><span class="upload-icon" aria-hidden="true">↑</span><strong>Выбрать фото</strong><small>JPEG, PNG или WebP · до 10 МиБ</small></label>
+            <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" class="file">
+            <img id="preview" alt="Выбранное фото предмета" hidden>
+            <p id="photo-status" class="message" role="status"></p>
+          </article>
+          <article class="card">
+            <h3>Распознавание и рекомендации</h3>
+            <div id="guidance" aria-live="polite">Загрузите фото одного предмета.</div>
+            <button type="button" id="analyze" class="outline" hidden>Перепроверить фото</button>
+            <button type="button" id="confirm" hidden>Я сдал отходы</button>
+            <p id="sort-status" class="message" role="status"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="points" class="section">
+        <h2>Пункты приёма и контейнеры</h2>
+        <div class="card">
+          <form id="point-form">
+            <div><label for="city">Город</label><input id="city" placeholder="Например, Москва"></div>
+            <div><label for="point-material">Материал</label><select id="point-material"><option value="">Все материалы</option></select></div>
+            <div><label for="point-type">Тип места</label><select id="point-type">
+              <option value="">Все места</option>
+              <option value="collection_point">Пункты приёма</option>
+              <option value="recycling_bin">Контейнеры</option>
+            </select></div>
+            <button type="submit">Найти</button>
+            <button class="outline" type="button" id="nearby">Рядом со мной</button>
+          </form>
+          <p class="message" id="points-status" role="status"></p>
+          <div id="point-map-panel" hidden>
+            <div id="point-map" role="region" aria-label="Карта результатов поиска"></div>
+            <p class="map-legend"><span>Пункты приёма</span><span class="legend-bin">Контейнеры</span></p>
+          </div>
+          <div id="point-list"></div>
+          <button class="outline" id="point-more" hidden>Показать ещё</button>
+        </div>
+      </section>
+
+    </div>
+
+    <section id="progress" class="progress-view" aria-labelledby="progress-title" hidden>
+      <header class="progress-heading">
+        <h1 id="progress-title">Дерево и достижения</h1>
+        <p>Подтверждайте сдачу отходов, чтобы вырастить своё дерево.</p>
+      </header>
+
+      <div class="progress-layout">
+        <article class="garden" aria-labelledby="garden-title">
+          <div class="garden-art" aria-hidden="true">
+            <div class="plant" id="plant" data-level="0">
+              <div class="plant-light"></div>
+              <div class="plant-ground"><i></i><i></i><i></i></div>
+              <div class="plant-seed"></div>
+              <div class="plant-growth">
+                <i class="plant-trunk"></i>
+                <i class="plant-branch branch-left"></i>
+                <i class="plant-branch branch-right"></i>
+                <i class="plant-leaf leaf-left"></i>
+                <i class="plant-leaf leaf-right"></i>
+                <i class="plant-leaf leaf-top"></i>
+                <i class="plant-leaf leaf-low"></i>
+                <i class="plant-leaf leaf-tip"></i>
+              </div>
+            </div>
+          </div>
+          <div class="garden-body">
+            <h2 id="garden-title">Моё дерево</h2>
+            <p class="tree-stage" id="stage">Семя</p>
+            <div id="tree-personal" hidden>
+              <progress id="tree-progress" max="100" value="0" aria-label="Прогресс до следующей стадии"></progress>
+              <p id="tree-count"></p>
+              <dl class="tree-stats">
+                <div><dt>Сортировок</dt><dd id="sorting-count">0</dd></div>
+                <div><dt>Материалов</dt><dd id="material-count">0</dd></div>
+              </dl>
+            </div>
+            <div id="tree-guest">
+              <p>Войдите, чтобы увидеть свою стадию и полученные достижения.</p>
+              <button type="button" id="progress-login">Войти</button>
+            </div>
+          </div>
+        </article>
+
+        <section class="award-panel card" aria-labelledby="awards-title">
+          <div class="award-heading">
+            <h2 id="awards-title">Достижения</h2>
+            <p id="awards-count" hidden></p>
+          </div>
+          <ul id="awards" class="award-list"></ul>
+          <p class="message" id="progress-status" role="status"></p>
+        </section>
+      </div>
+
+      <section id="history" class="section" aria-labelledby="history-title" hidden>
+        <h2 id="history-title">Последние сортировки</h2>
+        <div class="card" id="history-list"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="shell footer">ReSort</footer>
+
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <form id="auth-form">
+      <div class="dialog-header"><h2 id="auth-title">Вход в ReSort</h2><button class="outline" id="close-auth" type="button" aria-label="Закрыть">×</button></div>
+      <label for="username">Логин</label>
+      <input id="username" autocomplete="username" minlength="3" maxlength="50" pattern="[A-Za-z0-9_]+" required>
+      <label for="password">Пароль</label>
+      <input id="password" type="password" autocomplete="current-password" maxlength="128" required>
+      <button id="submit-auth" type="submit">Войти</button>
+      <button id="switch-auth" class="outline" type="button">Создать аккаунт</button>
+      <p class="message" id="auth-status" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
