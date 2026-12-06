@@ -11,10 +11,7 @@ class CollectionPoint(Base):
     __tablename__ = "collection_points"
     __table_args__ = (
         UniqueConstraint("source_code", "external_id", name="uq_collection_point_source"),
-<<<<<<< HEAD
         CheckConstraint("point_type IN ('collection_point', 'recycling_bin')", name="ck_collection_point_type"),
-=======
->>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
         CheckConstraint("latitude >= -90 AND latitude <= 90", name="ck_point_latitude"),
         CheckConstraint("longitude >= -180 AND longitude <= 180", name="ck_point_longitude"),
     )
@@ -22,10 +19,7 @@ class CollectionPoint(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     source_code: Mapped[str] = mapped_column(String(50))
     external_id: Mapped[str] = mapped_column(String(200))
-<<<<<<< HEAD
     point_type: Mapped[str] = mapped_column(String(20), server_default="collection_point")
-=======
->>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
     name: Mapped[str] = mapped_column(String(200))
     city: Mapped[str] = mapped_column(String(100), index=True)
     address: Mapped[str] = mapped_column(String(500))

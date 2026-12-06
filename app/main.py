@@ -1,15 +1,9 @@
-<<<<<<< HEAD
 from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-=======
-from typing import Annotated
-
-from fastapi import Depends, FastAPI, HTTPException
->>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -31,7 +25,6 @@ app.include_router(photos_router, prefix="/api/v1")
 app.include_router(collection_points_router, prefix="/api/v1")
 app.include_router(progress_router, prefix="/api/v1")
 
-<<<<<<< HEAD
 frontend = Path(__file__).resolve().parents[1] / "frontend"
 app.mount("/frontend", StaticFiles(directory=frontend), name="frontend")
 
@@ -41,8 +34,6 @@ def index() -> FileResponse:
     return FileResponse(frontend / "index.html")
 
 
-=======
->>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 
 @app.get("/health", tags=["health"])
 def health(db: Annotated[Session, Depends(get_db)]) -> dict[str, str]:

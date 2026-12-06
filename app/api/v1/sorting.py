@@ -1,14 +1,10 @@
 from typing import Annotated
-<<<<<<< HEAD
 from uuid import UUID
-=======
->>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 
 from app.api.v1.auth import Database, current_session
-<<<<<<< HEAD
 from app.api.v1.photos import owned_photo
 from app.core.config import settings
 from app.models.photo import PHOTO_RECOGNITION_REGION
@@ -17,11 +13,6 @@ from app.models.sorting import SortingGuidance
 from app.models.user import AuthSession
 from app.schemas.sorting import GuidanceResponse, MaterialResponse, RecognitionResult, SortingRequest, SortingResponse
 from app.services.recognition import recognize_image, verified_material
-=======
-from app.models.sorting import SortingGuidance
-from app.models.user import AuthSession
-from app.schemas.sorting import GuidanceResponse, MaterialResponse, SortingRequest, SortingResponse
->>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
 
 router = APIRouter(tags=["sorting"])
 Authenticated = Annotated[AuthSession, Depends(current_session)]
@@ -54,7 +45,6 @@ def recommendation(body: SortingRequest, db: Database, session: Authenticated):
         raise HTTPException(status_code=422, detail="Material does not belong to the supplied category")
     return SortingResponse(status="ready", recognition=recognition,
                            guidance=GuidanceResponse.model_validate(guidance, from_attributes=True))
-<<<<<<< HEAD
 
 
 @router.post("/photos/{photo_id}/recognition", response_model=SortingResponse)
@@ -137,5 +127,3 @@ def recognize_photo(photo_id: UUID, db: Database, session: Authenticated, rechec
     if db.is_modified(photo):
         db.commit()
     return result
-=======
->>>>>>> 6a969808390df0fc101d439a4c119848ae21d716
